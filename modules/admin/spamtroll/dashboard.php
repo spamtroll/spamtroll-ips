@@ -70,7 +70,7 @@ class _dashboard extends \IPS\Dispatcher\Controller
         }
 
         // Quota-skipped panel — surfaces "X messages were not scanned
-        // because daily quota was exhausted" with an upgrade CTA.
+        // because scan quota was exhausted" with a link to current limits.
         // Empty unless something hit the limit in the last 7 days.
         $quotaSkipped = \IPS\spamtroll\Application::getQuotaSkippedStats(7);
         if ($quotaSkipped['total'] > 0) {
@@ -80,14 +80,14 @@ class _dashboard extends \IPS\Dispatcher\Controller
             $plan = isset($usage['plan']) && is_string($usage['plan']) ? $usage['plan'] : 'free';
             \IPS\Output::i()->sidebar['actions']['quota'] = [
                 'title' => sprintf(
-                    '%d messages skipped (last 7d) — %d/%d on %s. Upgrade →',
+                    '%d messages skipped (last 7d) — %d/%d on %s. View scan limits →',
                     $quotaSkipped['total'],
                     $current,
                     $limit,
                     $plan,
                 ),
                 'icon' => 'exclamation-triangle',
-                'link' => \IPS\Http\Url::external('https://spamtroll.io/dashboard/billing'),
+                'link' => \IPS\Http\Url::external('https://spamtroll.io/faq#limits'),
                 'target' => '_blank',
             ];
         }

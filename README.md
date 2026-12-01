@@ -2,6 +2,11 @@
 
 Spamtroll integration for IPS Community Suite 4.7.x. The 1.0.5 candidate has passed native TAR installation, upgrade, uninstall, saved post/private-message checks and native registration actions on IPS 4.7.24. See [verification results](docs/SMOKE.md) for exact scope and production rollout evidence. IPS 5 is unverified. Private messages are excluded from scanning.
 
+## Scan limits
+
+See [Limits and quotas](https://spamtroll.io/faq#limits) for current scan allowances, reset times and
+request limits.
+
 ## Features
 
 - **Forum Post Protection**: Automatically scans new posts for spam

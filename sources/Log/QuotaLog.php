@@ -19,7 +19,7 @@ if (!\defined('\IPS\SUITE_UNIQUE_KEY')) {
 use Spamtroll\Sdk\Response\CheckSpamResponse;
 
 /**
- * Counts scans the backend declined because the daily quota was spent, so
+ * Counts scans the backend declined because the scan quota was spent, so
  * the AdminCP can say "X messages went unscanned" instead of leaving the
  * admin to wonder why detection stopped.
  *
