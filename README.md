@@ -1,6 +1,6 @@
 # Spamtroll Anti-Spam for IPS Community Suite
 
-Spamtroll integration for IPS Community Suite 4.7.x. The 1.0.5 candidate has passed native TAR installation, upgrade, uninstall, saved post/private-message checks and native registration actions on IPS 4.7.24. See [verification results](docs/SMOKE.md) for exact scope and production rollout evidence. IPS 5 is unverified. Private messages are excluded from scanning.
+Spamtroll integration for IPS Community Suite 4.7.x. The 1.0.5 release passed native TAR installation, upgrade, uninstall, saved post/private-message checks and native registration actions on IPS 4.7.24. See [verification results](docs/SMOKE.md) for exact scope and production rollout evidence. IPS 5 is unverified. Private messages are excluded from scanning.
 
 ## Scan limits
 
@@ -20,41 +20,34 @@ request limits.
 
 ## Requirements
 
-- IPS Community Suite 4.7.x (manual upgrade verified on 4.7.24; fresh native lifecycle verification pending)
-- PHP 8.0+ (CI tests PHP 8.2–8.4)
-- Spamtroll API key (get one at <https://spamtroll.io>)
-- Running Spamtroll API server (for self-hosted setups)
-
-## Release package
-
-The GitHub [`v1.0.4` prerelease](https://github.com/spamtroll/spamtroll-ips/releases/tag/v1.0.4) includes `spamtroll-ips-1.0.4-dev.zip`,
-a developer installation bundle with the production PHP SDK and templates.
-Extract its `spamtroll/` directory into `applications/`, then use Method A.
-This ZIP is not an ACP-uploadable application TAR. Do not upload it through
-**System → Applications** or **System → Plugins**. Existing installations must
-follow [the upgrade guide](docs/UPGRADING.md); the CLI installer alone does not
-dispatch migrations. A manual production upgrade is verified, while native ACP
-installation/upgrade, uninstall and export remain pending.
-
-To build the bundle from a checkout, run `bash dev/build-release.sh`.
-The builder resolves production dependencies in an isolated temporary directory;
-it does not include tests, stubs, QA tools or any licensed Suite files.
+- A licensed Invision Community 4.7 installation. The native package was tested
+  on 4.7.24 with PHP 8.3. Follow your Suite release’s PHP requirements.
+- An Invision Community platform API key from the [Spamtroll setup wizard](https://spamtroll.io/dashboard/setup).
 
 ## Installation
 
-> **⚠️ This is an IPS _application_, not a _plugin_.**
->
-> In IPS Community Suite:
-> - **Plugins** are single-file `.xml` uploads via **System → Plugins → Install**. They add small tweaks.
-> - **Applications** (this one) are full modules with hooks, admin pages, database tables, tasks, and widgets. They go under `applications/<key>/` on disk.
->
-> If you try to upload this repository as a plugin, IPS will reject it with **"plugin is invalid"**. Follow the steps below instead.
+### Native ACP installation and upgrade
 
-The development installation and native packaging paths below still require isolated fresh-install verification. Rehearse them on a test forum.
+1. Download the [Spamtroll 1.0.5 application TAR](https://github.com/spamtroll/spamtroll-ips/releases/download/v1.0.5/spamtroll-ips-1.0.5.tar).
+2. In AdminCP, open **System → Applications** and select **Install** to add the
+   application. For an existing installation, back up the application and
+   database, then use the installed application’s **Upload a new version**
+   action.
+3. Upload the TAR. After the process finishes, confirm Spamtroll is enabled
+   under **Applications**.
+4. Open **Community → Spamtroll → Settings**, paste the API key, enable
+   scanning and save. Follow [Verification](#verification) to check a scan.
 
-### Method A — CLI install (Developer Mode, `IN_DEV=1`)
+### Developer installation
 
-Use this path on an isolated development forum until the native lifecycle has been verified. A bundled PHP script performs every step the ACP Developer Center would perform (register the app, create the logs table, register hooks/tasks/widgets, import language strings and templates, compile templates, clear caches).
+The [1.0.6 prerelease](https://github.com/spamtroll/spamtroll-ips/releases/tag/v1.0.6)
+provides a ZIP for a licensed test site running Developer Mode. The AdminCP
+application installer expects the native TAR above. Compatibility with
+Invision Community 5 remains unverified.
+
+The ZIP includes the production SDK and developer assets. Extract the
+`spamtroll/` directory under `applications/` and follow the CLI steps below.
+Build your own developer bundle with `bash dev/build-release.sh`.
 
 **Step 1.** Copy the application folder into the IPS installation:
 
@@ -86,7 +79,7 @@ php -r "require 'init.php'; \$a = \\IPS\\Application::load('spamtroll'); echo 'S
 
 **Step 5.** Log into the ACP → **Community → Spamtroll → Settings**, paste your API key, enable the app.
 
-### Method B — Build a `.tar` package and upload via ACP
+### Export an application TAR from a developer installation
 
 For production forums without Developer Mode, or for distribution, build a proper application package:
 
@@ -202,12 +195,9 @@ Go to **Community** > **Spamtroll** > **Dashboard**. You should see:
 
 ### Test 2: Spam detection
 
-1. Create a test post containing typical spam, e.g.:
-   ```
-   Buy cheap viagra online! Click here: http://spam-link.com FREE!!!
-   ```
-2. Check the logs at **Community** > **Spamtroll** > **Logs**
-3. Verify that the post was flagged appropriately
+1. Submit a benign test topic as a member whose group is covered by scanning.
+2. Open **Community → Spamtroll → Logs** and find the test topic.
+3. Confirm that the Spamtroll dashboard shows the first scan.
 
 ### Test 3: Logs
 
@@ -265,7 +255,7 @@ Move `define('IN_DEV', 1);` out of `conf_global.php` and into `constants.php`. R
 
 ### "plugin is invalid" when uploading the repo
 
-You uploaded the repository (or a zip of it) via **System → Plugins → Install**. This is an _application_, not a _plugin_ — see the note at the top of the Installation section and use Method A or B instead.
+You uploaded the repository (or a zip of it) via **System → Plugins → Install**. This is an _application_, not a _plugin_ — use the native application TAR in **System → Applications** or follow the isolated developer installation above.
 
 ### `template_store_missing` / `ErrorException: template_store_missing`
 
