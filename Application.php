@@ -36,10 +36,10 @@ class _Application extends \IPS\Application
      * so a fresh install reported 1.0.0 while its upgrade steps had already
      * run.
      */
-    public const VERSION = '1.0.5';
+    public const VERSION = '1.0.6';
 
     /** IPS long version: the highest key in data/versions.json. */
-    public const VERSION_LONG = 10005;
+    public const VERSION_LONG = 10006;
 
     /**
      * @var \Spamtroll\Sdk\Client|null Singleton instance
@@ -252,7 +252,7 @@ class _Application extends \IPS\Application
     /**
      * Record a quota-exhausted scan (HTTP 402 response from the API)
      * in the application config so the AdminCP dashboard can render
-     * "X messages were skipped because you hit your daily quota —
+     * "X messages were skipped because you hit your scan quota —
      * upgrade your plan". JSON-encoded payload is intentionally
      * compact: a per-day counter pruned to 30 days plus the most
      * recent usage block from the API. No DB schema changes needed.

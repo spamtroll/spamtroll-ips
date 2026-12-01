@@ -56,7 +56,7 @@ dataset('fail-open matrix', [
         'transport_error',
     ],
     '06 402 quota' => [
-        fn () => FakeHttpClient::json(402, envelopeBody('QUOTA_EXCEEDED', 'Daily quota exhausted', [
+        fn () => FakeHttpClient::json(402, envelopeBody('QUOTA_EXCEEDED', 'Scan quota exhausted', [
             'usage' => ['current' => 200, 'limit' => 200, 'plan' => 'free'],
         ])),
         Decision::ACTION_ALLOW,
@@ -177,7 +177,7 @@ it('distinguishes a 403 from a 401 in the log', function (): void {
 });
 
 it('counts a quota-exhausted scan and keeps the usage block', function (): void {
-    $scanner = scannerOver(FakeHttpClient::json(402, envelopeBody('QUOTA_EXCEEDED', 'Daily quota exhausted', [
+    $scanner = scannerOver(FakeHttpClient::json(402, envelopeBody('QUOTA_EXCEEDED', 'Scan quota exhausted', [
         'usage' => ['current' => 200, 'limit' => 200, 'plan' => 'free'],
     ])));
 

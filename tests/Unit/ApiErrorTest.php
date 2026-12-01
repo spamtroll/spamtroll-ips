@@ -29,7 +29,7 @@ it('reads shape A: the standard error envelope', function (): void {
 });
 
 it('reads shape B: the quota envelope, with its usage block', function (): void {
-    $error = ApiError::classify(errorResponse(402, envelopeBody('QUOTA_EXCEEDED', 'Daily quota exhausted', [
+    $error = ApiError::classify(errorResponse(402, envelopeBody('QUOTA_EXCEEDED', 'Scan quota exhausted', [
         'usage' => ['current' => 200, 'limit' => 200, 'plan' => 'free', 'reset_at' => '2026-08-25T00:00:00Z'],
     ])));
 

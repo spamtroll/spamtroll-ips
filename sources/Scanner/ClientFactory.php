@@ -28,7 +28,7 @@ use Spamtroll\Sdk\Version;
  * inherited the SDK defaults: a 5 second timeout, three attempts, half a
  * second of backoff between them. With the API unreachable that is roughly
  * 16 seconds of a member staring at a spinner after clicking Post — and three
- * units of their daily quota spent on a scan that produced no verdict.
+ * units of their scan quota spent on a scan that produced no verdict.
  *
  * So there are two profiles. On the path a person is waiting on, one attempt
  * and no backoff. On the paths nobody is watching — the AdminCP's connection
